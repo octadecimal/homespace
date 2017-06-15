@@ -1,0 +1,3 @@
+﻿using System;using System.Collections;using System.Collections.Generic;using UnityEngine;public class InventoryView : MonoBehaviour{    public Component SlotPrefab;	void Start ()    {        NotificationManager.Subscribe(ItemNotifications.ItemAddedToInventory, OnItemAddedToInventory);    }    private void OnItemAddedToInventory(object arg)    {        Item item = (Item)arg;
+
+        Component prefab = Instantiate(SlotPrefab);        prefab.transform.SetParent(transform, false);    }}
