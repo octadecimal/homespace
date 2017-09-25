@@ -1,1 +1,0 @@
-﻿using System.Collections;using System.Collections.Generic;using UnityEngine;public enum ItemCategory{    Empty,    Resource,    Component,    Ship}

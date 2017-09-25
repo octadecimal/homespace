@@ -1,1 +1,0 @@
-﻿using System.Collections;using System.Collections.Generic;using UnityEngine;public class UidGenerator{    private static int numItems;    public static int GetItemUid()    {        return numItems++;    }}

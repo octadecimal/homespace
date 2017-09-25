@@ -1,0 +1,87 @@
+﻿using Homespace.Server.Api;
+using Microsoft.EntityFrameworkCore;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Linq.Expressions;
+using System.Threading.Tasks;
+
+namespace Homespace.Server.Repositories
+{
+    public class Repository<TEntity> : IRepository<TEntity> where TEntity : class
+    {
+        protected readonly DbContext Context;
+        private readonly DbSet<TEntity> entities;
+
+        public Repository(DbContext context)
+        {
+            Context = context;
+            entities = Context.Set<TEntity>();
+        }
+
+        public TEntity Get(long id)
+        {
+            return entities.Find(id);
+        }
+
+        public async Task<TEntity> GetAsync(long id)
+        {
+            return await entities.FindAsync(id);
+        }
+
+        public IEnumerable<TEntity> GetAll()
+        {
+            return entities.ToList();
+        }
+
+        public async Task<IEnumerable<TEntity>> GetAllAsync()
+        {
+            return await entities.ToListAsync();
+        }
+
+        public IEnumerable<TEntity> Find(Expression<Func<TEntity, bool>> predicate)
+        {
+            return entities.Where(predicate);
+        }
+
+        public TEntity SingleOfDefault(Expression<Func<TEntity, bool>> predicate)
+        {
+            return entities.SingleOrDefault(predicate);
+        }
+
+        public async Task<TEntity> SingleOfDefaultAsync(Expression<Func<TEntity, bool>> predicate)
+        {
+            return await entities.SingleOrDefaultAsync(predicate);
+        }
+
+        public void Add(TEntity entity)
+        {
+            entities.Add(entity);
+        }
+
+        public async void AddAsync(TEntity entity)
+        {
+            await entities.AddAsync(entity);
+        }
+
+        public void AddRange(IEnumerable<TEntity> entities)
+        {
+            this.entities.AddRange(entities);
+        }
+
+        public async void AddRangeAsync(IEnumerable<TEntity> entities)
+        {
+            await this.entities.AddRangeAsync(entities);
+        }
+
+        public void Remove(TEntity entity)
+        {
+            entities.Remove(entity);
+        }
+
+        public void RemoveRange(IEnumerable<TEntity> entities)
+        {
+            this.entities.RemoveRange(entities);
+        }
+    }
+}
