@@ -32,3 +32,14 @@ sysinfo.txt
 # Builds
 *.apk
 *.unitypackage
+
+# Misc
+Homespace.Client/Library/
+Homespace.Client/Temp/
+Homespace.Client/Obj/
+Homespace.Client/Build/
+Homespace.Client/Builds/
+packages/
+Homespace.Client/Temp/
+Homespace.Server/obj/
+Homespace.Server/bin/
