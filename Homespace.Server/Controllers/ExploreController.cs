@@ -66,6 +66,10 @@ namespace Homespace.Server.Controllers
             {
 
             }
+            else if(request.Action == "finish")
+            {
+
+            }
 
             // Complete
             await unitOfWork.CompleteAsync();

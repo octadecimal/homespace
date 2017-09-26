@@ -10,5 +10,12 @@ namespace Homespace.Shared.Models
     {
         public long Id { get; set; }
         public string Name { get; set; }
+        public string Mail { get; set; }
+        public string Password { get; set; }
+        public int ExplorationSlots { get; set; }
+        public int SquadSlots { get; set; }
+        public int BuildSlots { get; set; }
+        public int Level { get; set; }
+        public long Xp { get; set; }
     }
 }
