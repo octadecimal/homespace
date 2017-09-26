@@ -10,13 +10,13 @@ namespace Homespace.Server.Repositories
 {
     public class Repository<TEntity> : IRepository<TEntity> where TEntity : class
     {
-        protected readonly DbContext Context;
-        private readonly DbSet<TEntity> entities;
+        protected readonly DbContext context;
+        protected readonly DbSet<TEntity> entities;
 
         public Repository(DbContext context)
         {
-            Context = context;
-            entities = Context.Set<TEntity>();
+            this.context = context;
+            this.entities = context.Set<TEntity>();
         }
 
         public TEntity Get(long id)

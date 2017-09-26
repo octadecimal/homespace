@@ -5,9 +5,10 @@ using System.Threading.Tasks;
 
 namespace Homespace.Server.Api
 {
-    interface IUnitOfWork
+    public interface IUnitOfWork
     {
         IUserRepository Users { get; }
+        ITaskRepository Tasks { get; }
         int Complete();
         Task<int> CompleteAsync();
     }

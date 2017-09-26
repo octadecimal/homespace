@@ -8,10 +8,10 @@ namespace Homespace.Shared.Constants
 {
     public class Errors
     {
-        public const int USER_NOT_FOUND = 1;
-        public const int SLOT_NOT_EMPTY = 2;
-        public const int SLOT_IS_EMPTY = 3;
-        public const int TASK_NOT_FOUND = 4;
-        public const int TASK_NOT_FINISHED = 5;
+        public const int UserNotFound = 1;
+        public const int SlotNotEmpty = 2;
+        public const int SlotIsEmpty = 3;
+        public const int TaskNotFound = 4;
+        public const int TaskNotFinished = 5;
     }
 }

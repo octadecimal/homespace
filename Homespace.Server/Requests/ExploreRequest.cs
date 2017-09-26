@@ -8,6 +8,6 @@ namespace Homespace.Server.Requests
     public class ExploreRequest : Request
     {
         public string Action { get; set; }
-        public int Slot { get; set; }
+        public byte Slot { get; set; }
     }
 }

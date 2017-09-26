@@ -16,149 +16,88 @@ namespace Homespace.Server.Controllers
 {
     [Produces("application/json")]
     [Route("api/Explore")]
-    public class ExploreController : Controller
+    public class ExploreController : HomespaceController
     {
-        private readonly HomespaceDbContext _context;
-
         /// <summary>
         /// Constructor.
         /// </summary>
         /// <param name="context"></param>
-        public ExploreController(HomespaceDbContext context)
+        public ExploreController(HomespaceDbContext context) : base(context)
         {
-            _context = context;
-        }
-
-        // GET: api/Explore
-        [HttpGet]
-        public IEnumerable<string> Get()
-        {
-            return new string[] { "value1", "value2" };
-        }
-
-        // GET: api/Explore/5
-        [HttpGet("{id}", Name = "Get")]
-        public string Get(int id)
-        {
-            return "value";
+            
         }
 
         // POST: api/Explore
         [HttpPost]
         public async Task<IActionResult> Post([FromBody]ExploreRequest request)
         {
+            System.Diagnostics.Debug.WriteLine("~~~~~~~~~~~ CONTEXT: " + (context != null));
+
             // Start unit of work
-            IUnitOfWork unitOfWork = new UnitOfWork(_context); 
-            Result result = new Result();
+            IUnitOfWork unitOfWork = new UnitOfWork(context); 
+            ExplorationResult result = new ExplorationResult();
 
-            // Get user
-            DbUser user = await unitOfWork.Users.GetAsync(request.User);
-
-            // Handle non-existant user
-            if(user == null)
+            // Validate
+            bool validRequest = await Validate(request, unitOfWork, result);
+            if(!validRequest)
             {
-                result.Error = Errors.USER_NOT_FOUND;
-                return Ok(result);
+                Ok(result);
             }
+
+            // Get task
+            DbTask task = await unitOfWork.Tasks.GetTaskAsync(user.Id, request.Slot, TaskTypes.Exploration);
 
             // Handle action
             if(request.Action == "start")
             {
+                // Check if task does not already exist at slot
+                if(task != null)
+                {
+                    result.Error = Errors.SlotNotEmpty;
+                    return Ok(result);
+                }
 
+                // Create db task
+                task = new DbTask();
+                task.User = request.User;
+                task.Type = TaskTypes.Exploration;
+                task.Slot = request.Slot;
+                task.Start = DateTime.Now.Ticks;
+                task.Finish = DateTime.Now.AddSeconds(60).Ticks;
+
+                // Add to repository
+                unitOfWork.Tasks.AddAsync(task);
+
+                // Attach task to result
+                result.Task = task;
             }
             else if(request.Action == "finish")
             {
+                // Check that task exists
+                if(task == null)
+                {
+                    result.Error = Errors.SlotIsEmpty;
+                    return Ok(result);
+                }
 
+                // Check if task is ready to be completed
+                if(task.Finish <= DateTime.Now.Ticks)
+                {
+                    // Remove task
+                    unitOfWork.Tasks.Remove(task);
+
+                    // TODO: PERFORM WORK
+                }
+                else
+                {
+                    result.Error = Errors.TaskNotFinished;
+                    return Ok(result);
+                }
             }
 
             // Complete
             await unitOfWork.CompleteAsync();
             return Ok(result);
         }
-
-        // POST: api/Explore
-        /*[HttpPost]
-        public async Task<IActionResult> Post2([FromBody]ExploreRequest request)
-        {
-            ExploreResult result = new ExploreResult();
-
-            // Ensure user exists
-            bool userExists = await _context.DbUser.AnyAsync(u => u.Id == request.User);
-            if(!userExists)
-            {
-                result.Error = Errors.USER_NOT_FOUND;
-                return Ok(result);
-            }
-
-            if (request.Action == "start")
-            {
-                // Ensure task at slot does not already exist
-                bool slotNotEmpty = await _context.DbExplorationTask.AnyAsync(t => t.User == request.User && t.Slot == request.Slot);
-                
-                // Handle non-empty slot
-                if(slotNotEmpty)
-                {
-                    result.Error = Errors.SLOT_NOT_EMPTY;
-                    return Ok(result);
-                }
-
-                // Create db result
-                DbExplorationTask task = new DbExplorationTask();
-                task.User = request.User;
-                task.Start = DateTime.Now.Ticks;
-                task.Finish = DateTime.Now.AddSeconds(60).Ticks;
-                task.Slot = request.Slot;
-
-                // Save db result
-                await _context.DbExplorationTask.AddAsync(task);
-                await _context.SaveChangesAsync();
-
-                // Save task on result
-                result.Task = task;
-            }
-            else if(request.Action == "finish")
-            {
-                // Ensure task at slot has a task
-                bool slotNotEmpty = await _context.DbExplorationTask.AnyAsync(t => t.User == request.User && t.Slot == request.Slot);
-
-                // Handle empty slot
-                if(!slotNotEmpty)
-                {
-                    result.Error = Errors.SLOT_IS_EMPTY;
-                    return Ok(result);
-                }
-
-                // Get task
-                DbExplorationTask task;
-                try
-                {
-                    task = await _context.DbExplorationTask.SingleAsync(t => t.User == request.User && t.Slot == request.Slot);
-                }
-                catch(Exception e)
-                {
-                    result.Error = Errors.TASK_NOT_FOUND;
-                    return Ok(result);
-                }
-
-                // Check if task is completed
-                if(DateTime.Now.Ticks >= task.Finish)
-                {
-                    // Remove task
-                    _context.DbExplorationTask.Remove(task);
-
-                    // TODO: 
-                    // HANDLE TASK FINISH HERE
-
-                    // Save
-                    await _context.SaveChangesAsync();
-                }
-                else
-                {
-                    result.Error = Errors.TASK_NOT_FINISHED;
-                }
-            }
-
-            return Ok(result);
-        }*/
     }
 }
