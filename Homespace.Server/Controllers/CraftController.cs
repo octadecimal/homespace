@@ -8,7 +8,7 @@ using Homespace.Server.Models;
 using Homespace.Server.Api;
 using Homespace.Server.Repositories;
 using Homespace.Server.Results;
-using Homespace.Server.Requests;
+using Homespace.Shared.Requests;
 
 namespace Homespace.Server.Controllers
 {

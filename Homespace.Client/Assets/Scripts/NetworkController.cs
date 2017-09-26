@@ -6,15 +6,16 @@ using UnityEngine.Networking;
 
 public class NetworkController : MonoBehaviour
 {
+    public string Endpoint;
 
 	// Use this for initialization
 	void Start ()
     {
         Debug.Log("Sending...");
-        StartCoroutine(Send());
+        //StartCoroutine(Send());
 	}
 
-    public IEnumerator Send()
+    public IEnumerator Send(string action)
     {
         Dictionary<string, string> postHeader = new Dictionary<string, string>();
         postHeader.Add("Content-Type", "application/json");

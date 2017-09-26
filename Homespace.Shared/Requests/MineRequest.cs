@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
-namespace Homespace.Server.Requests
+namespace Homespace.Shared.Requests
 {
     public class MineRequest : Request
     {

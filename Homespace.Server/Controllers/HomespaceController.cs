@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 using Homespace.Server.Models;
 using Homespace.Server.Api;
 using Homespace.Server.Results;
-using Homespace.Server.Requests;
+using Homespace.Shared.Requests;
 using Homespace.Shared.Constants;
 
 namespace Homespace.Server.Controllers

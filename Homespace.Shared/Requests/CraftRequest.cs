@@ -3,10 +3,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
-namespace Homespace.Server.Requests
+namespace Homespace.Shared.Requests
 {
-    public class Request
+    public class CraftRequest : Request
     {
-        public long User { get; set; }
     }
 }

@@ -5,7 +5,7 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using Homespace.Server.Requests;
+using Homespace.Shared.Requests;
 using Homespace.Server.Results;
 using Homespace.Server.Models;
 using Homespace.Shared.Constants;

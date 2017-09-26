@@ -6,14 +6,13 @@ public class GameController : MonoBehaviour
 {
     public GameObject ShipView;
 
-	// Use this for initialization
+    private NetworkController network;
+
 	void Start ()
     {
-        //GameObject ship = Instantiate(ShipView, transform.position, transform.rotation);
-        //Debug.Log("Ship: " + ship);
+        network = GetComponent<NetworkController>();
 	}
 	
-	// Update is called once per frame
 	void Update ()
     {
 		
