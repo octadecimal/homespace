@@ -9,38 +9,60 @@ namespace Homespace.Server.Repositories
 {
     public class UnitOfWork : IUnitOfWork
     {
+        // Database context
         private readonly HomespaceDbContext context;
 
+        // Repositories
         private IUserRepository users;
+        private ITaskRepository tasks;
 
+
+        /// <summary>
+        /// Constructor.
+        /// </summary>
+        /// <param name="context"></param>
         public UnitOfWork(HomespaceDbContext context)
         {
             this.context = context;
         }
 
+        /// <summary>
+        /// Users repository.
+        /// </summary>
         public IUserRepository Users
         {
             get
             {
-                if(users == null)
-                {
-                    users = new UserRepository(context);
-                }
-
+                if (users == null) users = new UserRepository(context);
                 return users;
-            }
-
-            private set
-            {
-                users = value;
             }
         }
 
+        /// <summary>
+        /// Tasks repository.
+        /// </summary>
+        public ITaskRepository Tasks
+        {
+            get
+            {
+                if (tasks == null) tasks = new TaskRepository(context);
+                return tasks;
+            }
+        }
+
+        /// <summary>
+        /// Complete routine.
+        /// </summary>
+        /// <returns></returns>
         public int Complete()
         {
             return context.SaveChanges();
         }
 
+        /// <summary>
+        /// Complete routine (async).
+        /// </summary>
+        /// <returns></returns>
         public async Task<int> CompleteAsync()
         {
             return await context.SaveChangesAsync();
