@@ -1,4 +1,5 @@
 ﻿using Homespace.Server.Api;
+using Homespace.Server.Models;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
 using System;

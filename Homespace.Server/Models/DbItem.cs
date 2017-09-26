@@ -7,7 +7,7 @@ namespace Homespace.Server.Models
     public partial class DbItem
     {
         public long Id { get; set; }
-        public long User { get; set; }
+        [JsonIgnore] public long User { get; set; }
         public short Item { get; set; }
         public byte Type { get; set; }
         public int Quantity { get; set; }

@@ -8,6 +8,6 @@ namespace Homespace.Server.Api
 {
     public interface IMineRepository : IRepository<DbMine>
     {
-
+        IEnumerable<DbMine> GetAllMines(long user);
     }
 }

@@ -32,13 +32,9 @@ namespace Homespace.Server.Repositories
             );
         }
 
-        public bool TaskSlotIsEmpty(DbUser user, byte slot, byte taskType)
+        public IEnumerable<DbTask> GetAllTasks(long user)
         {
-            return !entities.Any(t =>
-                t.User == user.Id
-                && t.Type == taskType
-                && t.Slot == slot
-            );
+            return entities.Where(t => t.User == user);
         }
     }
 }

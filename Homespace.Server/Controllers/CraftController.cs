@@ -37,7 +37,7 @@ namespace Homespace.Server.Controllers
             bool validRequest = await Validate(request, unitOfWork, result);
             if (!validRequest)
             {
-                Ok(result);
+                return Ok(result);
             }
 
             // Complete

@@ -33,5 +33,10 @@ namespace Homespace.Server.Repositories
 
             return item;
         }
+
+        public IEnumerable<DbItem> GetAllItems(long user)
+        {
+            return entities.Where(i => i.User == user);
+        }
     }
 }

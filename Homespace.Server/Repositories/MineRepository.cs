@@ -13,5 +13,10 @@ namespace Homespace.Server.Repositories
         {
 
         }
+
+        public IEnumerable<DbMine> GetAllMines(long user)
+        {
+            return entities.Where(m => m.User == user);
+        }
     }
 }

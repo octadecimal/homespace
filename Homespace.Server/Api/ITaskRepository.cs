@@ -10,6 +10,6 @@ namespace Homespace.Server.Api
     {
         DbTask GetTask(long user, byte taskType, byte slot);
         Task<DbTask> GetTaskAsync(long user, byte taskType, byte slot);
-        //bool TaskSlotIsEmpty(DbUser user, byte taskType, byte slot);
+        IEnumerable<DbTask> GetAllTasks(long user);
     }
 }

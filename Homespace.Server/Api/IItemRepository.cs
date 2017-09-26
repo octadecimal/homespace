@@ -10,5 +10,6 @@ namespace Homespace.Server.Api
     {
         DbItem GetItem(long user, short id);
         Task<DbItem> GetItemAsync(long user, short id);
+        IEnumerable<DbItem> GetAllItems(long user);
     }
 }
