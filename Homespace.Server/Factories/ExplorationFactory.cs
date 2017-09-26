@@ -21,7 +21,7 @@ namespace Homespace.Server.Factories
             DbMine mine = new DbMine();
 
             mine.User = user.Id;
-            mine.Resource0Type = ResourceTypes.Iron;
+            mine.Resource0Type = Items.Iron;
             mine.Resource0Quantity = 25;
 
             return mine;

@@ -6,8 +6,9 @@ using System.Threading.Tasks;
 
 namespace Homespace.Shared.Constants
 {
-    public class ResourceTypes
+    public class Items
     {
         public const int Iron = 1;
+        public const int IronPlate = 2;
     }
 }

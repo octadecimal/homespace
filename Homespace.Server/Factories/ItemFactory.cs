@@ -45,8 +45,8 @@ namespace Homespace.Server.Factories
         public async Task<DbMine> MineAsync(DbMine mine, long runs)
         {
             List<DbItem> items = new List<DbItem>();
-            byte[] removed = new byte[3];
-            byte[] quantities = new byte[3];
+            int[] removed = new int[3];
+            int[] quantities = new int[3];
             int deductions = 0;
             Random random = new Random(GetHashCode() + Environment.TickCount);
 
