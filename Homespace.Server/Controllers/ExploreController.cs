@@ -11,6 +11,7 @@ using Homespace.Server.Models;
 using Homespace.Shared.Constants;
 using Homespace.Server.Api;
 using Homespace.Server.Repositories;
+using Homespace.Server.Factories;
 
 namespace Homespace.Server.Controllers
 {
@@ -31,8 +32,6 @@ namespace Homespace.Server.Controllers
         [HttpPost]
         public async Task<IActionResult> Post([FromBody]ExploreRequest request)
         {
-            System.Diagnostics.Debug.WriteLine("~~~~~~~~~~~ CONTEXT: " + (context != null));
-
             // Start unit of work
             IUnitOfWork unitOfWork = new UnitOfWork(context); 
             ExplorationResult result = new ExplorationResult();
@@ -66,7 +65,7 @@ namespace Homespace.Server.Controllers
                 task.Finish = DateTime.Now.AddSeconds(60).Ticks;
 
                 // Add to repository
-                unitOfWork.Tasks.AddAsync(task);
+                await unitOfWork.Tasks.AddAsync(task);
 
                 // Attach task to result
                 result.Task = task;
@@ -86,7 +85,12 @@ namespace Homespace.Server.Controllers
                     // Remove task
                     unitOfWork.Tasks.Remove(task);
 
-                    // TODO: PERFORM WORK
+                    // Create exploration factory
+                    ExplorationFactory factory = new ExplorationFactory(user);
+                    DbMine mine = factory.Create();
+
+                    // Save mine
+                    await unitOfWork.Mines.AddAsync(mine);
                 }
                 else
                 {

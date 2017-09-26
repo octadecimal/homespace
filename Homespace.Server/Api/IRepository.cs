@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Microsoft.EntityFrameworkCore.ChangeTracking;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Expressions;
@@ -14,8 +15,8 @@ namespace Homespace.Server.Api
         Task<IEnumerable<TEntity>> GetAllAsync();
         IEnumerable<TEntity> Find(Expression<Func<TEntity, bool>> predicate);
 
-        void Add(TEntity entity);
-        void AddAsync(TEntity entity);
+        EntityEntry<TEntity> Add(TEntity entity);
+        Task<EntityEntry<TEntity>> AddAsync(TEntity entity);
         void AddRange(IEnumerable<TEntity> entities);
         void AddRangeAsync(IEnumerable<TEntity> entities);
 

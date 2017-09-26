@@ -1,5 +1,6 @@
 ﻿using Homespace.Server.Api;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.ChangeTracking;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -54,14 +55,14 @@ namespace Homespace.Server.Repositories
             return await entities.SingleOrDefaultAsync(predicate);
         }
 
-        public void Add(TEntity entity)
+        public EntityEntry<TEntity> Add(TEntity entity)
         {
-            entities.Add(entity);
+            return entities.Add(entity);
         }
 
-        public async void AddAsync(TEntity entity)
+        public async Task<EntityEntry<TEntity>> AddAsync(TEntity entity)
         {
-            await entities.AddAsync(entity);
+            return await entities.AddAsync(entity);
         }
 
         public void AddRange(IEnumerable<TEntity> entities)

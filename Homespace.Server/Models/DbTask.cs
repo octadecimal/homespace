@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Newtonsoft.Json;
+using System;
 using System.Collections.Generic;
 
 namespace Homespace.Server.Models
@@ -13,6 +14,7 @@ namespace Homespace.Server.Models
         public long Finish { get; set; }
         public long Result { get; set; }
 
+        [JsonIgnore]
         public DbUser UserNavigation { get; set; }
     }
 }
