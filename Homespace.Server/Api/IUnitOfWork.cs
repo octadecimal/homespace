@@ -9,6 +9,7 @@ namespace Homespace.Server.Api
     {
         IUserRepository Users { get; }
         ITaskRepository Tasks { get; }
+        IItemRepository Items { get; }
         IMineRepository Mines { get; }
 
         int Complete();

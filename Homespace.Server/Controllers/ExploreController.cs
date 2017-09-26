@@ -98,6 +98,11 @@ namespace Homespace.Server.Controllers
                     return Ok(result);
                 }
             }
+            else
+            {
+                result.Error = Errors.InvalidAction;
+                return Ok(result);
+            }
 
             // Complete
             await unitOfWork.CompleteAsync();

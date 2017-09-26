@@ -9,5 +9,6 @@ namespace Homespace.Shared.Constants
     public class TaskTypes
     {
         public const int Exploration = 1;
+        public const int Mining = 2;
     }
 }

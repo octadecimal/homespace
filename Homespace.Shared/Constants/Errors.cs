@@ -13,5 +13,8 @@ namespace Homespace.Shared.Constants
         public const int SlotIsEmpty = 3;
         public const int TaskNotFound = 4;
         public const int TaskNotFinished = 5;
+        public const int MineNotFound = 6;
+        public const int InvalidRunCount = 7;
+        public const int InvalidAction = 8;
     }
 }

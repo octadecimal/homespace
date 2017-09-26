@@ -9,6 +9,7 @@ namespace Homespace.Server.Models
         public long Id { get; set; }
         public long User { get; set; }
         public short Item { get; set; }
+        public byte Type { get; set; }
         public int Quantity { get; set; }
 
         [JsonIgnore]

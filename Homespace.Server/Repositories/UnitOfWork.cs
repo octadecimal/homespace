@@ -15,6 +15,7 @@ namespace Homespace.Server.Repositories
         // Repositories
         private IUserRepository users;
         private ITaskRepository tasks;
+        private IItemRepository items;
         private IMineRepository mines;
 
 
@@ -48,6 +49,18 @@ namespace Homespace.Server.Repositories
             {
                 if (tasks == null) tasks = new TaskRepository(context);
                 return tasks;
+            }
+        }
+
+        /// <summary>
+        /// Tasks repository.
+        /// </summary>
+        public IItemRepository Items
+        {
+            get
+            {
+                if (items == null) items = new ItemRepository(context);
+                return items;
             }
         }
 
