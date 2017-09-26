@@ -3,13 +3,12 @@ using System.Collections.Generic;
 
 namespace Homespace.Server.Models
 {
-    public partial class DbExplorationTask
+    public partial class DbItem
     {
         public long Id { get; set; }
         public long User { get; set; }
-        public long Start { get; set; }
-        public long Finish { get; set; }
-        public int Slot { get; set; }
+        public short Item { get; set; }
+        public int Quantity { get; set; }
 
         public DbUser UserNavigation { get; set; }
     }

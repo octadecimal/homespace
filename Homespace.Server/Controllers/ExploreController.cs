@@ -49,7 +49,7 @@ namespace Homespace.Server.Controllers
         {
             // Start unit of work
             IUnitOfWork unitOfWork = new UnitOfWork(_context); 
-            ExploreResult result = new ExploreResult();
+            Result result = new Result();
 
             // Get user
             DbUser user = await unitOfWork.Users.GetAsync(request.User);
