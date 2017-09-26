@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Homespace.Shared.Requests;
-using Homespace.Server.Results;
+using Homespace.Shared.Results;
 using Homespace.Server.Models;
 using Homespace.Shared.Constants;
 using Homespace.Server.Api;

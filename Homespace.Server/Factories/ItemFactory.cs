@@ -1,5 +1,6 @@
 ﻿using Homespace.Server.Api;
 using Homespace.Server.Models;
+using Homespace.Shared.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -42,7 +43,7 @@ namespace Homespace.Server.Factories
             return item;
         }
 
-        public async Task<DbMine> MineAsync(DbMine mine, long runs)
+        public async Task<MineModel> MineAsync(MineModel mine, long runs)
         {
             List<DbItem> items = new List<DbItem>();
             int[] removed = new int[3];

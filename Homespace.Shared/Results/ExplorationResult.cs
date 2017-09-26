@@ -1,13 +1,13 @@
-﻿using Homespace.Server.Models;
+﻿using Homespace.Shared.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
-namespace Homespace.Server.Results
+namespace Homespace.Shared.Results
 {
     public class ExplorationResult : Result
     {
-        public DbTask Task { get; set; }
+        public TaskModel Task { get; set; }
     }
 }

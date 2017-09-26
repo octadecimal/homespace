@@ -5,7 +5,7 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Homespace.Server.Models;
-using Homespace.Server.Results;
+using Homespace.Shared.Results;
 using Homespace.Server.Api;
 using Homespace.Server.Repositories;
 using Homespace.Shared.Requests;
