@@ -547,6 +547,9 @@ GameObject:
   serializedVersion: 5
   m_Component:
   - component: {fileID: 549351051}
+  - component: {fileID: 549351054}
+  - component: {fileID: 549351053}
+  - component: {fileID: 549351052}
   m_Layer: 0
   m_Name: Game
   m_TagString: Untagged
@@ -568,6 +571,41 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &549351052
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 0}
+  m_GameObject: {fileID: 549351050}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56ed54b9789f19d4490a2abc8e70c577, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Endpoint: http://homespace-dev.azurewebsites.net/api/
+--- !u!114 &549351053
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 0}
+  m_GameObject: {fileID: 549351050}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b23f30f1fe154040b8d797a72b440da, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ShipView: {fileID: 0}
+--- !u!114 &549351054
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 0}
+  m_GameObject: {fileID: 549351050}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 962bd9b8ab101d5438d6681c19522e78, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &581046407
 GameObject:
   m_ObjectHideFlags: 0

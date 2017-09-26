@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 
 namespace Homespace.Shared.Requests
 {
+    [Serializable]
     public class Request
     {
         public long User { get; set; }
