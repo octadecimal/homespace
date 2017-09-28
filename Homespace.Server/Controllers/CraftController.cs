@@ -9,6 +9,8 @@ using Homespace.Server.Api;
 using Homespace.Server.Repositories;
 using Homespace.Shared.Results;
 using Homespace.Shared.Requests;
+using Homespace.Shared.Constants;
+using Homespace.Server.Factories;
 
 namespace Homespace.Server.Controllers
 {
@@ -37,6 +39,35 @@ namespace Homespace.Server.Controllers
             bool validRequest = await Validate(request, unitOfWork, result);
             if (!validRequest)
             {
+                return Ok(result);
+            }
+
+            // Handle action
+            if(request.Action == "start")
+            {
+                // Create factory
+                ShipFactory factory = new ShipFactory(user, unitOfWork.Items);
+
+                // Create ship
+                DbShip ship = await factory.CreateAsync(request.Type);
+
+                // Check if creation successful
+                if(ship == null)
+                {
+                    result.Error = Errors.InsufficientMaterials;
+                    return Ok(result);
+                }
+
+                // Attach to result
+                result.Item = ship;
+            }
+            else if(request.Action == "finish")
+            {
+
+            }
+            else
+            {
+                result.Error = Errors.InvalidAction;
                 return Ok(result);
             }
 

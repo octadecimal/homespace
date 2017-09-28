@@ -7,6 +7,6 @@ namespace Homespace.Shared.Results
 {
     public class CraftingResult : Result
     {
-        
+        public object Item { get; set; }
     }
 }

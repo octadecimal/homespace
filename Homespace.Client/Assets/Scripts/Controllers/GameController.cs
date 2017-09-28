@@ -5,21 +5,32 @@ using UnityEngine;
 
 public class GameController : MonoBehaviour
 {
-    public GameObject ShipView;
-
-    private GameModel model;
-    private NetworkController network;
-    private TasksController tasks;
+    public GameView View;
+    public GameModel Model;
+    public NetworkController Network;
+    public TasksController Tasks;
+    public ActionsController Actions;
 
 	void Start ()
     {
         // Get components
-        model = GetComponent<GameModel>();
-        network = GetComponent<NetworkController>();
-        tasks = GetComponent<TasksController>();
+        View = GetComponent<GameView>();
+        Model = GetComponent<GameModel>();
+        Network = GetComponent<NetworkController>();
+        Tasks = GetComponent<TasksController>();
+        Actions = GetComponent<ActionsController>();
+
+        // Assert
+        Debug.Assert(View != null, "View is null.");
+        Debug.Assert(Model != null, "Model is null.");
+        Debug.Assert(Network != null, "Network is null.");
+        Debug.Assert(Tasks != null, "Tasks is null.");
+        Debug.Assert(Actions != null, "Actions is null.");
 
         // Subscribe notifications
         NotificationManager.Subscribe(Notifications.RefreshResultReceived, OnRefreshResultReceived);
+
+        Actions.InitializeGame();
 
         // Timer tick
         InvokeRepeating("Tick", 0.0f, 1.0f);
@@ -28,12 +39,15 @@ public class GameController : MonoBehaviour
     void OnRefreshResultReceived(object arg = null)
     {
         RefreshResult result = (RefreshResult) arg;
-        model.UpdateFromRefreshResult(result);
+
+        Model.UpdateFromRefreshResult(result);
+
+        Actions.Refresh();
     }
 
     void Tick()
     {
-        model.Tick();
+        Model.Tick();
     }
 
     void Update ()

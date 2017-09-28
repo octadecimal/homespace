@@ -7,11 +7,11 @@ using UnityEngine;
 
 public class GameModel : MonoBehaviour
 {
-    DateTime Time { get; set; }
-    UserModel User { get; set; }
-    IEnumerable<TaskModel> Tasks { get; set; }
-    IEnumerable<ItemModel> Items { get; set; }
-    IEnumerable<MineModel> Mines { get; set; }
+    public DateTime Time { get; set; }
+    public UserModel User { get; set; }
+    public IEnumerable<TaskModel> Tasks { get; set; }
+    public IEnumerable<ItemModel> Items { get; set; }
+    public IEnumerable<MineModel> Mines { get; set; }
 
     void Start ()
     {

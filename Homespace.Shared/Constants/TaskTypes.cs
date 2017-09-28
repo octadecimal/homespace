@@ -10,5 +10,7 @@ namespace Homespace.Shared.Constants
     {
         public const int Exploration = 1;
         public const int Mining = 2;
+        public const int Combat = 3;
+        public const int Crafting = 4;
     }
 }

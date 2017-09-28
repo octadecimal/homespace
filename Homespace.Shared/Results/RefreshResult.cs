@@ -12,6 +12,5 @@ namespace Homespace.Shared.Results
         public IEnumerable<MineModel> Mines { get; set; }
         public IEnumerable<TaskModel> Tasks { get; set; }
         public IEnumerable<ItemModel> Items { get; set; }
-        public long Time { get; set; }
     }
 }

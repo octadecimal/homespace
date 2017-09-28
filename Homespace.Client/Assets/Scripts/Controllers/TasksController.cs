@@ -48,7 +48,7 @@ public class TasksController : MonoBehaviour
 
         if(task.Id == 14)
         {
-            Debug.Log((finishTime - time) +" "+task.Id+": "+progress);
+            //Debug.Log((finishTime - time) +" "+task.Id+": "+progress);
         }
     }
 }

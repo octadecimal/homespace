@@ -12,13 +12,9 @@ public class NetworkController : MonoBehaviour
 {
     public string Endpoint;
 
-	// Use this for initialization
 	void Start ()
     {
-        // Test!
-        Request request = new Request();
-        request.User = 1;
-        Refresh(request);
+
 	}
 
     public void Refresh(Request request)
@@ -56,6 +52,7 @@ public class NetworkController : MonoBehaviour
             switch(action)
             {
                 case "refresh":
+                    Debug.Log(www.text);
                     result = JsonConvert.DeserializeObject<RefreshResult>(www.text);
                     NotificationManager.Broadcast(Notifications.RefreshResultReceived, result);
                     break;

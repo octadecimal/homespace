@@ -10,5 +10,7 @@ namespace Homespace.Shared.Constants
     {
         public const int Iron = 1;
         public const int IronPlate = 2;
+
+        public const int Frigate = 100;
     }
 }

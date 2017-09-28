@@ -16,5 +16,6 @@ namespace Homespace.Shared.Constants
         public const int MineNotFound = 6;
         public const int InvalidRunCount = 7;
         public const int InvalidAction = 8;
+        public const int InsufficientMaterials = 8;
     }
 }
