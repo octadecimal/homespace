@@ -7,7 +7,6 @@ using UnityEngine;
 using UnityEngine.Networking;
 using Newtonsoft.Json;
 using System;
-using Assets.Scripts.Constants;
 
 public class NetworkController : MonoBehaviour
 {
@@ -54,7 +53,6 @@ public class NetworkController : MonoBehaviour
             Debug.Log("[NET] Response received: length=" + www.text.Length + " time=" + (DateTime.Now - startTime));
 
             Result result;
-
             switch(action)
             {
                 case "refresh":

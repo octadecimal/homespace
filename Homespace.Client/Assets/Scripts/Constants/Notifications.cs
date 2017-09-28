@@ -4,10 +4,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Assets.Scripts.Constants
+public class Notifications
 {
-    public class Notifications
-    {
-        public const string RefreshResultReceived = "RefreshResultReceived";
-    }
+    public const string RefreshResultReceived = "RefreshResultReceived";
+    public const string Tick = "Tick";
+    public const string NewTask = "NewTask";
 }

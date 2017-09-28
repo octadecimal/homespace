@@ -44,7 +44,7 @@ public class NotificationManager : MonoBehaviour
     /// <param name="arg"></param>
     public static void Broadcast(string id, object arg = null)
     {
-        Debug.Log("Broadcasting: " + id + " arg=" + arg);
+        //Debug.Log("Broadcasting: " + id + " arg=" + arg);
 
         if (listeners.ContainsKey(id))
         {

@@ -1,5 +1,4 @@
-﻿using Assets.Scripts.Constants;
-using Homespace.Shared.Results;
+﻿using Homespace.Shared.Results;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -10,15 +9,20 @@ public class GameController : MonoBehaviour
 
     private GameModel model;
     private NetworkController network;
+    private TasksController tasks;
 
 	void Start ()
     {
         // Get components
         model = GetComponent<GameModel>();
         network = GetComponent<NetworkController>();
+        tasks = GetComponent<TasksController>();
 
         // Subscribe notifications
         NotificationManager.Subscribe(Notifications.RefreshResultReceived, OnRefreshResultReceived);
+
+        // Timer tick
+        InvokeRepeating("Tick", 0.0f, 1.0f);
 	}
 
     void OnRefreshResultReceived(object arg = null)
@@ -27,6 +31,10 @@ public class GameController : MonoBehaviour
         model.UpdateFromRefreshResult(result);
     }
 
+    void Tick()
+    {
+        model.Tick();
+    }
 
     void Update ()
     {
