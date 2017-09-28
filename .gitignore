@@ -334,3 +334,4 @@ __pycache__/
 *.odx.cs
 *.xsd.cs
 Scaffold.txt
+*.psd
