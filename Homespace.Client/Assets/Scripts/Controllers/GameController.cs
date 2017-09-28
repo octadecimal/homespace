@@ -1,6 +1,7 @@
 ﻿using Homespace.Shared.Results;
 using System.Collections;
 using System.Collections.Generic;
+using System.Threading;
 using UnityEngine;
 
 public class GameController : MonoBehaviour
@@ -30,11 +31,18 @@ public class GameController : MonoBehaviour
         // Subscribe notifications
         NotificationManager.Subscribe(Notifications.RefreshResultReceived, OnRefreshResultReceived);
 
-        Actions.InitializeGame();
-
         // Timer tick
         InvokeRepeating("Tick", 0.0f, 1.0f);
-	}
+
+        //Actions.InitializeGame();
+        StartCoroutine(Initialize());
+    }
+
+    IEnumerator Initialize()
+    {
+        yield return new WaitForEndOfFrame();
+        Actions.InitializeGame();
+    }
 
     void OnRefreshResultReceived(object arg = null)
     {

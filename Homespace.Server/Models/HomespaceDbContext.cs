@@ -20,6 +20,9 @@ namespace Homespace.Server.Models
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+            modelBuilder.Entity<DbTask>().Ignore(t => t.Complete);
+            modelBuilder.Entity<DbTask>().Ignore(t => t.Progress);
+
             modelBuilder.Entity<DbItem>(entity =>
             {
                 entity.HasOne(d => d.UserNavigation)

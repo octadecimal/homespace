@@ -8,13 +8,18 @@ using UnityEngine;
 
 public class ActionsController : MonoBehaviour
 {
-    public GameObject Game;
     private ActionQueue queue;
+
+    public ActionsController()
+    {
+
+    }
 
     private void Start()
     {
-        Debug.Assert(Game != null, "Game reference is null.");
-        queue = new ActionQueue(Game.GetComponent<GameController>());
+        Debug.Log("[ActionsController] Started.");
+        Debug.Assert(GetComponent<GameController>() != null, "Game controller is null.");
+        queue = new ActionQueue(GetComponent<GameController>());
     }
 
     public void InitializeGame()
@@ -35,6 +40,8 @@ public class ActionsController : MonoBehaviour
 
     private void Add(Type type)
     {
+        Debug.Log("LOL ADD");
+        Debug.Assert(type != null, "Passed null action type.");
         queue.Add(type);
     }
 

@@ -979,10 +979,10 @@ GameObject:
   - component: {fileID: 549351051}
   - component: {fileID: 549351057}
   - component: {fileID: 549351054}
-  - component: {fileID: 549351053}
   - component: {fileID: 549351052}
   - component: {fileID: 549351055}
   - component: {fileID: 549351056}
+  - component: {fileID: 549351053}
   m_Layer: 0
   m_Name: Game
   m_TagString: Untagged
@@ -1001,6 +1001,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
   - {fileID: 323619830}
+  - {fileID: 1421392707}
   m_Father: {fileID: 0}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -1027,11 +1028,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2b23f30f1fe154040b8d797a72b440da, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  view: {fileID: 0}
-  model: {fileID: 0}
-  network: {fileID: 0}
-  tasks: {fileID: 0}
-  actions: {fileID: 0}
+  View: {fileID: 0}
+  Model: {fileID: 0}
+  Network: {fileID: 0}
+  Tasks: {fileID: 0}
+  Actions: {fileID: 0}
 --- !u!114 &549351054
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1065,7 +1066,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f60b74290e3b8a45880994abbd379f8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Game: {fileID: 549351050}
 --- !u!114 &549351057
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1336,7 +1336,7 @@ GameObject:
   - component: {fileID: 594780990}
   m_Layer: 5
   m_Name: SquadSlots
-  m_TagString: Untagged
+  m_TagString: SquadSlots
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2507,8 +2507,8 @@ RectTransform:
   m_Children:
   - {fileID: 1604238530}
   - {fileID: 2020347576}
-  m_Father: {fileID: 0}
-  m_RootOrder: 3
+  m_Father: {fileID: 549351051}
+  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
@@ -2888,7 +2888,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 2110212955}
   m_Direction: 2
   m_Value: 0.99458826
-  m_Size: 0.44162306
+  m_Size: 0.44162312
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:

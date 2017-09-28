@@ -62,7 +62,7 @@ namespace Homespace.Server.Controllers
                 task.Type = TaskTypes.Exploration;
                 task.Slot = request.Slot;
                 task.Start = DateTime.Now.Ticks;
-                task.Finish = DateTime.Now.AddSeconds(60).Ticks;
+                task.Finish = DateTime.Now.AddSeconds(6000).Ticks;
 
                 // Add to repository
                 await unitOfWork.Tasks.AddAsync(task);

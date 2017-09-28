@@ -38,17 +38,22 @@ public class TasksController : MonoBehaviour
 
     void UpdateTask(TaskModel task, DateTime time)
     {
-        DateTime startTime = new DateTime(task.Start);
-        DateTime finishTime = new DateTime(task.Finish);
+        if(!task.Complete)
+        { 
+            DateTime startTime = new DateTime(task.Start);
+            DateTime finishTime = new DateTime(task.Finish);
 
-        double totalTicks = task.Finish - task.Start;
-        double currentTicks = time.Ticks - task.Start;
+            double totalTicks = task.Finish - task.Start;
+            double currentTicks = time.Ticks - task.Start;
 
-        double progress = Math.Min(1, currentTicks/totalTicks);
+            double progress = Math.Min(1, currentTicks/totalTicks);
 
-        if(task.Id == 14)
-        {
-            //Debug.Log((finishTime - time) +" "+task.Id+": "+progress);
+            Debug.Log(task.Id + " -> " + progress);
+
+            if(progress >= 1)
+            {
+                task.TriggerComplete();
+            }
         }
     }
 }
