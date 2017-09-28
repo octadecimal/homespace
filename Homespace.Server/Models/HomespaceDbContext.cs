@@ -52,6 +52,47 @@ namespace Homespace.Server.Models
 
             modelBuilder.Entity<DbShip>(entity =>
             {
+                entity.HasOne(d => d.High0Navigation)
+                    .WithMany(p => p.DbShipHigh0Navigation)
+                    .HasForeignKey(d => d.High0);
+
+                entity.HasOne(d => d.High1Navigation)
+                    .WithMany(p => p.DbShipHigh1Navigation)
+                    .HasForeignKey(d => d.High1);
+
+                entity.HasOne(d => d.High2Navigation)
+                    .WithMany(p => p.DbShipHigh2Navigation)
+                    .HasForeignKey(d => d.High2);
+
+                entity.HasOne(d => d.High3Navigation)
+                    .WithMany(p => p.DbShipHigh3Navigation)
+                    .HasForeignKey(d => d.High3);
+
+                entity.HasOne(d => d.High4Navigation)
+                    .WithMany(p => p.DbShipHigh4Navigation)
+                    .HasForeignKey(d => d.High4)
+                    .HasConstraintName("FK_DbShip_DbShipModule2");
+
+                entity.HasOne(d => d.Low0Navigation)
+                    .WithMany(p => p.DbShipLow0Navigation)
+                    .HasForeignKey(d => d.Low0);
+
+                entity.HasOne(d => d.Low1Navigation)
+                    .WithMany(p => p.DbShipLow1Navigation)
+                    .HasForeignKey(d => d.Low1);
+
+                entity.HasOne(d => d.Low2Navigation)
+                    .WithMany(p => p.DbShipLow2Navigation)
+                    .HasForeignKey(d => d.Low2);
+
+                entity.HasOne(d => d.Low3Navigation)
+                    .WithMany(p => p.DbShipLow3Navigation)
+                    .HasForeignKey(d => d.Low3);
+
+                entity.HasOne(d => d.Low4Navigation)
+                    .WithMany(p => p.DbShipLow4Navigation)
+                    .HasForeignKey(d => d.Low4);
+
                 entity.HasOne(d => d.UserNavigation)
                     .WithMany(p => p.DbShip)
                     .HasForeignKey(d => d.User)
@@ -61,6 +102,11 @@ namespace Homespace.Server.Models
 
             modelBuilder.Entity<DbShipModule>(entity =>
             {
+                entity.HasOne(d => d.ShipNavigation)
+                    .WithMany(p => p.DbShipModule)
+                    .HasForeignKey(d => d.Ship)
+                    .HasConstraintName("FK_DbShipModule_DbShip");
+
                 entity.HasOne(d => d.UserNavigation)
                     .WithMany(p => p.DbShipModule)
                     .HasForeignKey(d => d.User)
@@ -81,13 +127,13 @@ namespace Homespace.Server.Models
             {
                 entity.Property(e => e.Mail)
                     .IsRequired()
-                    .HasColumnType("nchar(64)");
+                    .HasMaxLength(64);
 
                 entity.Property(e => e.Name)
                     .IsRequired()
-                    .HasColumnType("nchar(32)");
+                    .HasMaxLength(50);
 
-                entity.Property(e => e.Password).HasColumnType("nchar(64)");
+                entity.Property(e => e.Password).HasMaxLength(64);
             });
         }
     }
