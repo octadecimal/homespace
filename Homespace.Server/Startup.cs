@@ -32,6 +32,10 @@ namespace Homespace.Server
                 .AddJsonOptions(options => options.SerializerSettings.NullValueHandling = NullValueHandling.Ignore);
 
             var connection = Configuration.GetConnectionString("Homespace");
+            if (string.IsNullOrWhiteSpace(connection))
+            {
+                throw new InvalidOperationException("Set ConnectionStrings__Homespace to the SQL Server connection string.");
+            }
             services.AddDbContext<HomespaceDbContext>(options => options.UseSqlServer(connection));
         }
 
